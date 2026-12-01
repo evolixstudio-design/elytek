@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="ELYTEK TECHNOLOGY: Commercial Micro-LED display systems, interactive kiosks, and enterprise IT infrastructure." />
+  <title>ELYTEK TECHNOLOGY | Commercial LED Displays, Kiosks &amp; IT Infrastructure</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e1116'/%3E%3Crect x='4' y='7' width='24' height='16' rx='1.5' fill='%23f2b705'/%3E%3Crect x='6' y='9' width='20' height='12' fill='%230e1116'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="top" id="site-header">
+    <div class="wrap nav">
+      <a class="logo" href="index.html" aria-label="Elytek Technology home">
+        <span class="wordmark">ELYTEK<span>TECHNOLOGY</span></span>
+      </a>
+      <nav class="links" id="navlinks" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="services.html">Services</a>
+        <a href="our-work.html">Our Work</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="btn nav-cta" href="contact.html">Discuss project</a>
+      <button class="menu" id="menu-toggle" type="button" aria-expanded="false" aria-label="Open navigation" aria-controls="navlinks">&#9776;</button>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- 1. Hero 3D Display Showcase (4 slides) -->
+    <section class="hero-track" id="home" aria-label="Hero 3D Micro-LED showcase">
+      <div class="hero-sticky" id="hero-sticky">
+        <div class="hero-backdrop" aria-hidden="true"></div>
+        <div class="hero-spine" id="hero-spine" aria-hidden="true"></div>
+
+        <div class="hero-canvas-wrap" id="hero-canvas-wrap">
+          <canvas id="hero-3d-canvas" aria-label="Interactive 3D frameless LED display showcasing product visuals"></canvas>
+          <img id="hero-fallback" class="hero-fallback" src="assets/hero-atrium-wall.webp" alt="ELYTEK commercial LED display" />
+        </div>
+
+        <div class="hero-shell wrap">
+          <div class="hero-header-block" id="hero-header-block">
+            <h1 class="hero-h1" id="hero-brand-title">ELYTEK <span>TECHNOLOGY</span></h1>
+          </div>
+
+          <div class="hero-stage-slot" id="hero-stage-slot" aria-hidden="true"></div>
+
+          <div class="hero-bottom-bar" id="hero-bottom-bar">
+            <div class="hero-control-dock">
+              <a class="btn" href="services.html">Explore our services</a>
+              <div class="hero-reel-dots" role="group" aria-label="Switch display showcase slide">
+                <button type="button" class="reel-dot" aria-pressed="true" aria-label="Showcase 1: Architectural LED Wall" data-reel="0"></button>
+                <button type="button" class="reel-dot" aria-pressed="false" aria-label="Showcase 2: iDisplay iConference" data-reel="1"></button>
+                <button type="button" class="reel-dot" aria-pressed="false" aria-label="Showcase 3: Interactive Wayfinding Kiosk" data-reel="2"></button>
+                <button type="button" class="reel-dot" aria-pressed="false" aria-label="Showcase 4: iTransformers Panoramic LED" data-reel="3"></button>
+              </div>
+            </div>
+
+            <a class="scroll-cue" id="scroll-cue" href="#optical-lab" aria-label="Scroll down to WebGL optical lab">
+              <span>Scroll</span>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+
+            <div class="hero-slide-counter mono" id="hero-slide-counter" aria-hidden="true">01 / 04</div>
+          </div>
+        </div>
+
+        <div class="hero-portal-veil" id="hero-portal-veil" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive WebGL Micro-LED Subpixel & Viewing-Distance Lab -->
+    <section class="section optical-lab-section" id="optical-lab">
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <div>
+            <span class="eyebrow">01 · Real-Time WebGL Optics Lab</span>
+            <h2>Inspect pixel pitch before commissioning.</h2>
+          </div>
+          <p>Hover over the WebGL canvas to inspect physical RGB LED subpixel cells under an interactive optical loupe, and test viewing distance live.</p>
+        </div>
+
+        <div class="optical-lab-grid" data-reveal>
+          <div class="pitch-lab-stage" id="pitch-lab-stage">
+            <canvas id="pitch-lab-canvas" aria-label="Interactive WebGL Micro-LED subpixel matrix simulator. Hover to inspect diodes."></canvas>
+            <img class="pitch-lab-fallback" src="assets/hero-atrium-wall.webp" alt="ELYTEK optical Micro-LED calibration reference" />
+            <div class="canvas-badge mono">WEBGL DIODE LOUPE · MOVE POINTER TO INSPECT SUBPIXELS</div>
+          </div>
+
+          <div class="pitch-lab-controls">
+            <div class="lab-control-block">
+              <span class="mono muted">01 / PIXEL PITCH MATRIX</span>
+              <div class="lab-btn-group" role="group" aria-label="Choose pixel pitch">
+                <button type="button" aria-pressed="true" data-lab-pitch="0">P0.9 Micro-LED</button>
+                <button type="button" aria-pressed="false" data-lab-pitch="1">P1.5 Architectural</button>
+                <button type="button" aria-pressed="false" data-lab-pitch="2">P2.5 Lobby DOOH</button>
+              </div>
+            </div>
+
+            <div class="lab-control-block">
+              <div class="lab-slider-head">
+                <label class="mono muted" for="lab-distance">02 / VIEWING DISTANCE</label>
+                <span class="mono" id="lab-distance-val">2.8 m</span>
+              </div>
+              <input id="lab-distance" type="range" min="1.2" max="9.5" step="0.1" value="2.8" />
+            </div>
+
+            <div class="lab-control-block">
+              <div class="lab-slider-head">
+                <label class="mono muted" for="lab-nits">03 / PANEL LUMINANCE</label>
+                <span class="mono" id="lab-nits-val">1200 nits</span>
+              </div>
+              <input id="lab-nits" type="range" min="600" max="3600" step="100" value="1200" />
+            </div>
+
+            <div class="lab-control-row">
+              <div class="lab-source-tabs" role="group" aria-label="Calibration test visual">
+                <button type="button" aria-pressed="true" data-lab-source="0">Atrium</button>
+                <button type="button" aria-pressed="false" data-lab-source="1">Boardroom</button>
+                <button type="button" aria-pressed="false" data-lab-source="2">Kiosk UI</button>
+              </div>
+              <button type="button" class="lab-coat-btn" id="lab-optical-toggle" aria-pressed="true">Anti-moiré coat: ON</button>
+            </div>
+
+            <div class="lab-metrics">
+              <div><span class="mono muted">PIXEL DENSITY</span><strong id="lab-metric-density">1,234,568 px/m²</strong></div>
+              <div><span class="mono muted">OPTICAL CLARITY</span><strong id="lab-metric-comfort">Seamless (&gt;= 0.9 m)</strong></div>
+              <div><span class="mono muted">BLACK MATRIX CONTRAST</span><strong id="lab-metric-contrast">10,000 : 1</strong></div>
+              <div><span class="mono muted">EST. LOAD / M²</span><strong id="lab-metric-power">410 W/m²</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Condensed Intro Pillars + Primary Cross-Site Navigation CTAs -->
+    <section class="section home-pillars-section" id="overview">
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <div>
+            <span class="eyebrow">02 · Systems Overview</span>
+            <h2>From luminous walls to managed networks.</h2>
+          </div>
+          <p>Commercial LED display systems, self-service kiosks, and enterprise IT infrastructure delivered by one engineering team.</p>
+        </div>
+
+        <div class="home-pillars-grid" id="home-pillars-grid" data-reveal></div>
+
+        <div class="home-cta-row" data-reveal>
+          <a class="btn" href="services.html">Explore our services</a>
+          <a class="btn outline" href="our-work.html">See our work</a>
+          <a class="text-link" href="contact.html">Discuss project</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Live Signal-to-Display Infrastructure Bus & Telemetry -->
+    <section class="section live-bus-section" id="live-architecture">
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <div>
+            <span class="eyebrow">03 · Live Signal-to-Display Pipeline</span>
+            <h2>End-to-end delivery you can trace live.</h2>
+          </div>
+          <p>Select a deployment topology to inspect real-time data flow from structured fiber cabling and redundant servers to commercial displays.</p>
+        </div>
+
+        <div class="live-bus-toolbar" data-reveal>
+          <div class="live-scenario-tabs" role="group" aria-label="Deployment signal topology">
+            <button type="button" aria-pressed="true" data-signal-scenario="0">Commercial Atrium Wall</button>
+            <button type="button" aria-pressed="false" data-signal-scenario="1">Retail Wayfinding Hub</button>
+            <button type="button" aria-pressed="false" data-signal-scenario="2">Enterprise Office &amp; IT Fit-Out</button>
+          </div>
+          <a class="text-link" id="signal-scenario-link" href="services.html#led">View LED display specs</a>
+        </div>
+
+        <div class="live-bus-stage" data-reveal>
+          <canvas id="home-signal-canvas" aria-label="Live animated topology from fiber core through UPS to commercial displays"></canvas>
+        </div>
+
+        <div class="live-bus-metrics" data-reveal>
+          <div class="bus-metric">
+            <span class="mono muted">SYNC BUS THROUGHPUT</span>
+            <strong id="signal-throughput">11.8 Gbps</strong>
+          </div>
+          <div class="bus-metric">
+            <span class="mono muted">FRAME SYNC LATENCY</span>
+            <strong id="signal-latency">1.1 ms</strong>
+          </div>
+          <div class="bus-metric">
+            <span class="mono muted">ACTIVE CIRCUIT LOAD</span>
+            <strong id="signal-power">1840 W</strong>
+          </div>
+          <div class="bus-metric">
+            <span class="mono muted">HARDWARE ECOSYSTEM</span>
+            <strong>39 Models · 6 IT Groups</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="index.html"><span class="wordmark">ELYTEK<span>TECHNOLOGY</span></span></a>
+        <p>Commercial Micro-LED display architecture, interactive self-service kiosks, and turnkey enterprise IT infrastructure.</p>
+      </div>
+      <nav aria-label="Footer navigation" class="footer-nav">
+        <span class="mono muted">Navigation</span>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="our-work.html">Our Work</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="footer-actions">
+        <span class="mono muted">Deployment</span>
+        <a class="btn" href="contact.html">Discuss project</a>
+        <a class="text-link small" href="#top">Back to top</a>
+      </div>
+    </div>
+    <div class="wrap footer-bar">
+      <p>Concept identity — specifications mapped from supplied iDisplay &amp; HUSHIDA catalogues.</p>
+      <span class="mono">4 PAGES · 39 MODELS · 6 SERVICE GROUPS</span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>
