@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="ELYTEK TECHNOLOGY Our Work: Interactive 3D deployed installation spiral and architectural photography gallery." />
+  <meta name="description" content="ELYTEK TECHNOLOGY Portfolio: Interactive 3D deployed installation spiral and architectural photography gallery." />
   <title>Our Work | ELYTEK TECHNOLOGY</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e1116'/%3E%3Crect x='4' y='7' width='24' height='16' rx='1.5' fill='%23f2b705'/%3E%3Crect x='6' y='9' width='20' height='12' fill='%230e1116'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body id="top" class="page-work">
@@ -32,62 +32,78 @@
   </header>
 
   <main id="main-content" tabindex="-1">
-    <h1 class="sr-only">Our Work — Deployed Installation Gallery</h1>
-
-    <!-- 1. Full First-Screen Background-Matched Deployed Spiral (zero text chrome) -->
-    <section class="spiral-hero-section" id="spiral-showcase" aria-label="Interactive installation spiral gallery">
+    <!-- 1. Full First-Screen Deployed Project Spiral Overlaying Large PORTFOLIO Title -->
+    <section class="spiral-hero-section" id="spiral-showcase" aria-label="Portfolio interactive installation spiral">
       <div class="spiral-stage spiral-stage-full" id="spiral-stage">
-        <canvas id="spiral-canvas" aria-label="Interactive 3D installation spiral. Drag to orbit or click any image to zoom."></canvas>
+        <h1 class="spiral-backdrop-word" id="portfolio-title">PORTFOLIO</h1>
+        <canvas id="spiral-canvas" aria-label="Interactive 3D installation spiral. Drag to orbit or click any image to inspect."></canvas>
+
         <div class="wrap spiral-reduced-wrap">
           <div class="spiral-reduced-grid" id="spiral-reduced-grid" aria-label="Installation photography (reduced motion view)"></div>
+        </div>
+
+        <!-- Revealed on clicking a spiral image: shows system type, headline, and description -->
+        <div class="spiral-focus-card" id="spiral-focus-card" hidden role="dialog" aria-modal="false" aria-labelledby="spiral-focus-title">
+          <span class="mono spiral-focus-tag" id="spiral-focus-tag"></span>
+          <h2 id="spiral-focus-title"></h2>
+          <p id="spiral-focus-spec"></p>
+          <div class="spiral-focus-actions">
+            <button type="button" class="btn outline small" id="spiral-close-btn">Close</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Asymmetrical Image-Only Field Gallery (no captions, seamless ground) -->
-    <section class="work-asymmetric-gallery" id="work-gallery" aria-label="Installation field photographs">
-      <div class="wrap work-asym-grid">
-        <button type="button" class="work-asym-item asym-1" data-lightbox="assets/hero-atrium-wall.webp" aria-label="View installation photograph 1">
+    <!-- 2. Aligned Tight 16-Photo Architectural Bento Gallery -->
+    <section class="work-asymmetric-gallery" id="work-gallery" aria-label="Installation field photography portfolio">
+      <div class="wrap work-bento-grid">
+        <button type="button" class="work-asym-item bento-1" data-lightbox="assets/hero-atrium-wall.webp" aria-label="View Atrium architectural Micro-LED photograph">
           <img src="assets/hero-atrium-wall.webp" alt="Atrium architectural Micro-LED video wall installation" />
         </button>
-        <button type="button" class="work-asym-item asym-2" data-lightbox="assets/sector-hospitality-02.webp" aria-label="View installation photograph 2">
-          <img src="assets/sector-hospitality-02.webp" alt="Hospitality concourse interactive touch kiosk" />
+        <button type="button" class="work-asym-item bento-2" data-lightbox="assets/work-airport-wayfinding.webp" aria-label="View International terminal LED and wayfinding kiosk photograph">
+          <img src="assets/work-airport-wayfinding.webp" alt="International terminal seamless LED flight board and interactive wayfinding kiosks" />
         </button>
-        <button type="button" class="work-asym-item asym-3" data-lightbox="assets/products/h23.webp" aria-label="View installation photograph 3">
-          <img src="assets/products/h23.webp" alt="Suspended transparent OLED architectural display" loading="lazy" />
+        <button type="button" class="work-asym-item bento-3" data-lightbox="assets/sector-hospitality-02.webp" aria-label="View Hospitality concourse wayfinding touch console photograph">
+          <img src="assets/sector-hospitality-02.webp" alt="Hospitality concourse interactive touch kiosk" loading="lazy" />
         </button>
-        <button type="button" class="work-asym-item asym-4" data-lightbox="assets/sector-corporate-02.webp" aria-label="View installation photograph 4">
-          <img src="assets/sector-corporate-02.webp" alt="Executive boardroom Micro-LED suite installation" loading="lazy" />
+        <button type="button" class="work-asym-item bento-4" data-lightbox="assets/work-auditorium-stage.webp" aria-label="View Auditorium panoramic Micro-LED stage photograph">
+          <img src="assets/work-auditorium-stage.webp" alt="Corporate auditorium panoramic seamless Micro-LED stage wall" loading="lazy" />
         </button>
-        <button type="button" class="work-asym-item asym-5" data-lightbox="assets/hero-boardroom-led.webp" aria-label="View installation photograph 5">
-          <img src="assets/hero-boardroom-led.webp" alt="Panoramic motorized corporate presentation wall" loading="lazy" />
+        <button type="button" class="work-asym-item bento-5" data-lightbox="assets/work-gallery-transparent.webp" aria-label="View Cultural pavilion transparent OLED totems photograph">
+          <img src="assets/work-gallery-transparent.webp" alt="Frameless transparent OLED digital display totems inside architectural pavilion" loading="lazy" />
         </button>
-        <button type="button" class="work-asym-item asym-6" data-lightbox="assets/sector-retail-02.webp" aria-label="View installation photograph 6">
+        <button type="button" class="work-asym-item bento-6" data-lightbox="assets/sector-retail-02.webp" aria-label="View Flagship retail signage totem photograph">
           <img src="assets/sector-retail-02.webp" alt="Flagship retail high-brightness digital signage totem" loading="lazy" />
         </button>
-        <button type="button" class="work-asym-item asym-7" data-lightbox="assets/products/h16.webp" aria-label="View installation photograph 7">
-          <img src="assets/products/h16.webp" alt="Dual-sided shopping promenade touch kiosk" loading="lazy" />
+        <button type="button" class="work-asym-item bento-7" data-lightbox="assets/service-networking.webp" aria-label="View Enterprise structured cabling and core networking racks photograph">
+          <img src="assets/service-networking.webp" alt="Enterprise structured Cat6A cabling and core networking racks" loading="lazy" />
         </button>
-        <button type="button" class="work-asym-item asym-8" data-lightbox="assets/solutions-led.webp" aria-label="View installation photograph 8">
-          <img src="assets/solutions-led.webp" alt="Recessed fine-pitch architectural Micro-LED canvas" loading="lazy" />
+        <button type="button" class="work-asym-item bento-8" data-lightbox="assets/work-control-center.webp" aria-label="View Network operations curved Micro-LED monitoring wall photograph">
+          <img src="assets/work-control-center.webp" alt="Network operations and AV command room curved Micro-LED monitoring wall" loading="lazy" />
         </button>
-        <button type="button" class="work-asym-item asym-9" data-lightbox="assets/sector-education-02.webp" aria-label="View installation photograph 9">
-          <img src="assets/sector-education-02.webp" alt="University seminar hall interactive 4K smart board" loading="lazy" />
+        <button type="button" class="work-asym-item bento-9" data-lightbox="assets/sector-corporate-02.webp" aria-label="View Executive boardroom Micro-LED suite photograph">
+          <img src="assets/sector-corporate-02.webp" alt="Executive boardroom Micro-LED suite installation" loading="lazy" />
         </button>
-        <button type="button" class="work-asym-item asym-10" data-lightbox="assets/products/h19.webp" aria-label="View installation photograph 10">
-          <img src="assets/products/h19.webp" alt="IP65 weatherproof outdoor commercial digital totem" loading="lazy" />
+        <button type="button" class="work-asym-item bento-10" data-lightbox="assets/service-security.webp" aria-label="View Lobby RFID access gates and IP surveillance photograph">
+          <img src="assets/service-security.webp" alt="Corporate lobby brushed-aluminum RFID turnstile gates and IP surveillance camera" loading="lazy" />
         </button>
-        <button type="button" class="work-asym-item asym-11" data-lightbox="assets/products/led14.webp" aria-label="View installation photograph 11">
-          <img src="assets/products/led14.webp" alt="Foldable wing-mounted fine-pitch LED presentation system" loading="lazy" />
-        </button>
-        <button type="button" class="work-asym-item asym-12" data-lightbox="assets/hero-iflip.webp" aria-label="View installation photograph 12">
+        <button type="button" class="work-asym-item bento-11" data-lightbox="assets/hero-iflip.webp" aria-label="View Portable foldable LED venue poster array photograph">
           <img src="assets/hero-iflip.webp" alt="Portable foldable LED venue poster array" loading="lazy" />
         </button>
-        <button type="button" class="work-asym-item asym-13" data-lightbox="assets/products/led10.webp" aria-label="View installation photograph 13">
-          <img src="assets/products/led10.webp" alt="Commercial conference hall seamless LED display" loading="lazy" />
+        <button type="button" class="work-asym-item bento-12" data-lightbox="assets/hero-boardroom-led.webp" aria-label="View Panoramic motorized corporate presentation wall photograph">
+          <img src="assets/hero-boardroom-led.webp" alt="Panoramic motorized corporate presentation wall" loading="lazy" />
         </button>
-        <button type="button" class="work-asym-item asym-14" data-lightbox="assets/products/h17.webp" aria-label="View installation photograph 14">
-          <img src="assets/products/h17.webp" alt="Horizontal airport wayfinding multi-user touch console" loading="lazy" />
+        <button type="button" class="work-asym-item bento-13" data-lightbox="assets/service-managed-it.webp" aria-label="View Corporate IT deployment and monitoring workspace photograph">
+          <img src="assets/service-managed-it.webp" alt="Turnkey enterprise office IT infrastructure and operations workspace" loading="lazy" />
+        </button>
+        <button type="button" class="work-asym-item bento-14" data-lightbox="assets/service-continuity.webp" aria-label="View Server cabinet and UPS business continuity vault photograph">
+          <img src="assets/service-continuity.webp" alt="42U server cabinet with NAS storage redundancy and UPS continuity backup" loading="lazy" />
+        </button>
+        <button type="button" class="work-asym-item bento-15" data-lightbox="assets/sector-education-02.webp" aria-label="View University seminar hall interactive 4K smart board photograph">
+          <img src="assets/sector-education-02.webp" alt="University seminar hall interactive 4K smart board" loading="lazy" />
+        </button>
+        <button type="button" class="work-asym-item bento-16" data-lightbox="assets/solutions-led.webp" aria-label="View Recessed architectural reception Micro-LED photograph">
+          <img src="assets/solutions-led.webp" alt="Recessed fine-pitch architectural Micro-LED canvas" loading="lazy" />
         </button>
       </div>
     </section>

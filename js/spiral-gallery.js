@@ -9,30 +9,30 @@ import {
  * Every plate maps to an actual deployed system in data/products.json (zero generic brochure badges).
  */
 const SPIRAL_INSTALLATIONS = [
-  { url: 'assets/hero-atrium-wall.webp', crop: [0.02, 0.02, 0.96, 0.96], productId: 'led8', venue: 'Commercial Tower Atrium', summary: 'Fine-pitch P0.9 frameless Micro-LED lobby feature wall.' },
-  { url: 'assets/sector-corporate-02.webp', crop: [0.02, 0.02, 0.96, 0.96], productId: 'led10', venue: 'Executive Briefing Suite', summary: '162-inch all-in-one boardroom Micro-LED studio display.' },
-  { url: 'assets/sector-hospitality-02.webp', crop: [0.02, 0.02, 0.96, 0.96], productId: 'h17', venue: 'Travertine Hotel Concourse', summary: 'Angled capacitive wayfinding concierge touch console.' },
-  { url: 'assets/sector-retail-02.webp', crop: [0.02, 0.02, 0.96, 0.96], productId: 'h29', venue: 'Flagship Boutique Floor', summary: 'High-contrast retail showcase digital signage totem.' },
-  { url: 'assets/hero-boardroom-led.webp', crop: [0.02, 0.02, 0.96, 0.96], productId: 'led14', venue: 'Glass Corner Boardroom', summary: 'Wide-format panoramic motorized LED presentation wall.' },
-  { url: 'assets/sector-education-02.webp', crop: [0.02, 0.02, 0.96, 0.96], productId: 'h14', venue: 'University Seminar Hall', summary: 'Push-pull interactive smart board integrated with writable panels.' },
-  { url: 'assets/solutions-led.webp', crop: [0.02, 0.02, 0.96, 0.96], productId: 'led12', venue: 'Corporate Gallery Reception', summary: 'Calibrated architectural Micro-LED canvas in recessed housing.' },
-  { url: 'assets/products/h16.webp', crop: [0.06, 0.05, 0.88, 0.90], productId: 'h16', venue: 'Shopping Mall Promenade', summary: 'Dual-sided floor-standing retail & transit directory kiosks.' },
-  { url: 'assets/products/h17.webp', crop: [0.06, 0.05, 0.88, 0.90], productId: 'h17', venue: 'Airport Terminal Hub', summary: 'Multi-user horizontal interactive airport map kiosk.' },
-  { url: 'assets/products/h26.webp', crop: [0.06, 0.05, 0.88, 0.90], productId: 'h26', venue: 'Quick-Service Ordering Lounge', summary: 'Counter-integrated self-ordering capacitive terminals.' },
-  { url: 'assets/products/h18.webp', crop: [0.06, 0.05, 0.88, 0.90], productId: 'h18', venue: 'Retail Grocery Aisle', summary: 'Ultra-wide stretched shelf LCD merchandising headers.' },
-  { url: 'assets/products/h19.webp', crop: [0.06, 0.05, 0.88, 0.90], productId: 'h19', venue: 'Outdoor Mixed-Use Plaza', summary: 'IP65 high-brightness weatherproof outdoor digital totems.' },
-  { url: 'assets/products/h20.webp', crop: [0.06, 0.05, 0.88, 0.90], productId: 'h20', venue: 'Food Court Service Line', summary: 'Synchronized overhead triple digital menu display array.' },
-  { url: 'assets/products/h21.webp', crop: [0.06, 0.05, 0.88, 0.90], productId: 'h21', venue: 'Cultural Exhibition Hall', summary: 'Anti-glare commercial digital frames for gallery installation.' },
-  { url: 'assets/products/h22.webp', crop: [0.06, 0.05, 0.88, 0.90], productId: 'h22', venue: 'Convention Center Concourse', summary: 'Portable battery-assisted digital signage posters.' },
-  { url: 'assets/products/h23.webp', crop: [0.06, 0.05, 0.88, 0.90], productId: 'h23', venue: 'Architectural Model Pavilion', summary: 'Suspended transparent OLED display above city masterplan.' },
-  { url: 'assets/products/h27.webp', crop: [0.06, 0.05, 0.88, 0.90], productId: 'h27', venue: 'Commercial Office Lift Lobby', summary: 'Low-profile elevator vestibule digital directory screens.' },
-  { url: 'assets/products/h30.webp', crop: [0.06, 0.05, 0.88, 0.90], productId: 'h30', venue: 'Luxury Atrium Walkway', summary: 'Vertical double-sided commercial mall signage tower.' },
-  { url: 'assets/products/h10.webp', crop: [0.07, 0.05, 0.86, 0.88], productId: 'h10', venue: 'Primary STEM Classroom', summary: 'Eye-care interactive 4K classroom teaching panel on mobile stand.' },
-  { url: 'assets/products/h12.webp', crop: [0.07, 0.05, 0.86, 0.88], productId: 'h12', venue: 'Executive Project Room', summary: 'Interactive 4K wireless collaboration panel for team briefings.' },
-  { url: 'assets/products/h15.webp', crop: [0.06, 0.05, 0.88, 0.90], productId: 'h15', venue: 'Workplace Lounge Corridor', summary: 'Flush wall-mounted 55-inch interactive building directory.' },
-  { url: 'assets/products/led10.webp', crop: [0.04, 0.04, 0.92, 0.92], productId: 'led10', venue: 'Regional HQ Conference Room', summary: 'Commercial conference display with integrated bar acoustics.' },
-  { url: 'assets/products/led14.webp', crop: [0.04, 0.04, 0.90, 0.88], productId: 'led14', venue: 'Design Studio Review Room', summary: 'Foldable wing-mounted fine-pitch LED presentation system.' },
-  { url: 'assets/products/led18.webp', crop: [0.05, 0.05, 0.90, 0.88], productId: 'led18', venue: 'Hospitality Auditorium Stage', summary: 'Modular curved perimeter LED facade and stage backdrop.' },
+  { url: 'assets/hero-atrium-wall.webp', crop: [0.02, 0.02, 0.96, 0.96], productId: 'led8', type: 'Indoor Fine-Pitch LED', venue: 'Commercial Tower Atrium', summary: 'Seamless P0.9 frameless Micro-LED architectural feature wall built for high-daylight lobbies.' },
+  { url: 'assets/work-airport-wayfinding.webp', crop: [0.02, 0.02, 0.96, 0.96], productId: 'h17', type: 'Wayfinding & Flight Wall', venue: 'International Terminal Concourse', summary: 'Overhead seamless LED departure ribbon paired with capacitive multi-user touch wayfinding desks.' },
+  { url: 'assets/work-auditorium-stage.webp', crop: [0.02, 0.02, 0.96, 0.96], productId: 'led14', type: 'Panoramic Auditorium LED', venue: 'Keynote & Townhall Stage', summary: 'Sweeping wide-format curved Micro-LED presentation canvas integrated into acoustic timber walls.' },
+  { url: 'assets/work-gallery-transparent.webp', crop: [0.02, 0.02, 0.96, 0.96], productId: 'h23', type: 'Transparent OLED Totems', venue: 'Cultural Exhibition Pavilion', summary: 'Frameless double-glass transparent digital monoliths floating inside sunlit architectural colonnades.' },
+  { url: 'assets/work-control-center.webp', crop: [0.02, 0.02, 0.96, 0.96], productId: 'led10', type: 'Enterprise Command Wall', venue: 'Network & AV Operations Suite', summary: 'Continuous curved P1.2 telemetry monitoring wall paired with multi-operator control consoles.' },
+  { url: 'assets/sector-corporate-02.webp', crop: [0.02, 0.02, 0.96, 0.96], productId: 'led10', type: 'All-In-One Conference LED', venue: 'Executive Briefing Suite', summary: '162-inch calibrated boardroom Micro-LED suite with zero bezel seams and unified bar acoustics.' },
+  { url: 'assets/sector-hospitality-02.webp', crop: [0.02, 0.02, 0.96, 0.96], productId: 'h17', type: 'Concierge Touch Kiosk', venue: 'Travertine Hotel Concourse', summary: 'Angled capacitive directory table engineered for 24/7 hospitality and transit guidance.' },
+  { url: 'assets/sector-retail-02.webp', crop: [0.02, 0.02, 0.96, 0.96], productId: 'h29', type: 'High-Brightness Retail Totem', venue: 'Flagship Boutique Floor', summary: 'Ultra-narrow architectural digital signage tower calibrated for sunlit flagship storefronts.' },
+  { url: 'assets/hero-boardroom-led.webp', crop: [0.02, 0.02, 0.96, 0.96], productId: 'led14', type: 'Motorized Presentation LED', venue: 'Glass Corner Boardroom', summary: 'Wide-format collapsible LED conference display delivering uniform luminance in glass rooms.' },
+  { url: 'assets/sector-education-02.webp', crop: [0.02, 0.02, 0.96, 0.96], productId: 'h14', type: 'Interactive Smart Blackboard', venue: 'University Seminar Hall', summary: '4K zero-gap interactive teaching panel integrated seamlessly with dual sliding writable wings.' },
+  { url: 'assets/solutions-led.webp', crop: [0.02, 0.02, 0.96, 0.96], productId: 'led12', type: 'Recessed Micro-LED Canvas', venue: 'Corporate Gallery Reception', summary: 'Flush wall-recessed fine-pitch LED canvas calibrated for architectural entryways.' },
+  { url: 'assets/service-networking.webp', crop: [0.02, 0.02, 0.96, 0.96], productId: null, type: 'Structured Cabling & Core', venue: 'Enterprise MDF Core Room', summary: 'Dressed Cat6A patch frames, fiber uplinks, and redundant core switching architecture.' },
+  { url: 'assets/service-continuity.webp', crop: [0.02, 0.02, 0.96, 0.96], productId: null, type: 'Server & UPS Continuity', venue: '42U Business Continuity Vault', summary: 'Rackmount compute nodes, NAS storage redundancy, and online double-conversion UPS protection.' },
+  { url: 'assets/service-security.webp', crop: [0.02, 0.02, 0.96, 0.96], productId: null, type: 'Security & Access Control', venue: 'Corporate Tower Turnstiles', summary: 'Brushed-aluminum RFID speed gates synchronized with ceiling IP surveillance and access logs.' },
+  { url: 'assets/service-managed-it.webp', crop: [0.02, 0.02, 0.96, 0.96], productId: null, type: 'Managed IT Deployment', venue: 'Multi-Seat Operations Floor', summary: 'Turnkey workstation commissioning, endpoint management, and monitored office infrastructure.' },
+  { url: 'assets/hero-iflip.webp', crop: [0.02, 0.02, 0.96, 0.96], productId: 'led6', type: 'Foldable LED Posters', venue: 'Retail & Event Promenade', summary: 'Plug-and-play wheeled foldable Micro-LED posters deployable solo or daisy-chained seamlessly.' },
+  { url: 'assets/products/h16.webp', crop: [0.06, 0.05, 0.88, 0.90], productId: 'h16', type: 'Dual-Sided Directory Totem', venue: 'Shopping Mall Promenade', summary: 'Back-to-back commercial LCD totems engineered for high-footfall retail concourses.' },
+  { url: 'assets/products/h26.webp', crop: [0.06, 0.05, 0.88, 0.90], productId: 'h26', type: 'Self-Ordering Kiosk', venue: 'Quick-Service Ordering Lounge', summary: 'Counter and pedestrian capacitive terminals with thermal receipt and NFC integration.' },
+  { url: 'assets/products/h18.webp', crop: [0.06, 0.05, 0.88, 0.90], productId: 'h18', type: 'Stretched Shelf LCD', venue: 'Retail Grocery Aisle', summary: 'Ultra-wide stretched bar displays synchronizing dynamic shelf pricing and promotions.' },
+  { url: 'assets/products/h19.webp', crop: [0.06, 0.05, 0.88, 0.90], productId: 'h19', type: 'IP65 Outdoor DOOH Totem', venue: 'Outdoor Mixed-Use Plaza', summary: 'Sunlight-readable weatherproof outdoor digital signage with automated thermal cooling.' },
+  { url: 'assets/products/h20.webp', crop: [0.06, 0.05, 0.88, 0.90], productId: 'h20', type: 'Synchronized Menu Array', venue: 'Food Court Service Line', summary: 'Zero-drift ceiling-suspended multi-screen digital menu boards for hospitality counters.' },
+  { url: 'assets/products/h12.webp', crop: [0.07, 0.05, 0.86, 0.88], productId: 'h12', type: 'Interactive 4K Collaboration', venue: 'Executive Project Room', summary: 'Wireless multi-device casting and capacitive annotation display for agile teams.' },
+  { url: 'assets/products/led10.webp', crop: [0.04, 0.04, 0.92, 0.92], productId: 'led10', type: 'All-In-One LED Display', venue: 'Regional HQ Conference Room', summary: 'Pre-calibrated large-format LED display bundled with single-cable video processing.' },
+  { url: 'assets/products/led18.webp', crop: [0.05, 0.05, 0.90, 0.88], productId: 'led18', type: 'Curved Modular LED Wall', venue: 'Hospitality Auditorium Stage', summary: 'Flexible die-cast aluminum cabinets forming smooth concave and convex visual wraps.' },
 ];
 
 /** Exact cubic-bezier(0.2, 0.8, 0.2, 1) ease-out approximation over 480ms. */
@@ -118,16 +118,10 @@ export async function initSpiralGallery({ products = [], onInspectProduct } = {}
     stage.classList.add('is-inspecting');
     if (focusCard) {
       if (focusTag) {
-        focusTag.textContent = entry.product
-          ? `DEPLOYED // ${entry.product.vendor.toUpperCase()} · ${entry.product.title.toUpperCase()}`
-          : 'DEPLOYED INSTALLATION';
+        focusTag.textContent = (entry.type || 'Deployed System').toUpperCase();
       }
       if (focusTitle) focusTitle.textContent = entry.venue;
-      if (focusSpec) {
-        focusSpec.textContent = entry.product
-          ? `${entry.summary} (${entry.product.spec})`
-          : entry.summary;
-      }
+      if (focusSpec) focusSpec.textContent = entry.summary;
       focusCard.hidden = false;
       if (inspectBtn) {
         inspectBtn.hidden = !entry.product || !onInspectProduct;

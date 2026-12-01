@@ -1040,6 +1040,29 @@ button:disabled {
   overflow: hidden;
 }
 
+.spiral-backdrop-word {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  margin: 0;
+  font-size: clamp(56px, 16.2vw, 240px);
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 0.88;
+  text-transform: uppercase;
+  color: rgba(14, 17, 22, 0.11);
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.spiral-stage.is-inspecting .spiral-backdrop-word {
+  opacity: 0.28;
+}
+
 #spiral-canvas {
   position: relative;
   z-index: 3;
@@ -1051,27 +1074,28 @@ button:disabled {
   filter: drop-shadow(0 16px 22px rgba(14, 17, 22, 0.16));
 }
 
-/* Asymmetrical Image-Only Field Gallery below spiral */
+/* Aligned Tight 16-Photo Architectural Bento Portfolio Grid below spiral */
 .work-asymmetric-gallery {
   background: var(--bg-primary);
-  padding: clamp(32px, 5vw, 72px) 0 clamp(68px, 9vw, 132px);
+  padding: clamp(20px, 3vw, 40px) 0 clamp(64px, 8vw, 112px);
 }
 
-.work-asym-grid {
+.work-bento-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(14px, 2.2vw, 34px);
-  row-gap: clamp(24px, 4.2vw, 64px);
-  align-items: start;
+  grid-auto-rows: clamp(195px, 19.5vw, 280px);
+  gap: clamp(10px, 1.35vw, 18px);
 }
 
 .work-asym-item {
   position: relative;
   display: block;
   width: 100%;
+  height: 100%;
   padding: 0;
   margin: 0;
   border: 0;
+  border-radius: 2px;
   background: var(--bg-secondary);
   overflow: hidden;
   cursor: zoom-in;
@@ -1082,7 +1106,7 @@ button:disabled {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.84) contrast(1.06) brightness(0.99);
+  filter: saturate(0.86) contrast(1.06) brightness(0.99);
   transition: transform 0.65s var(--ease-out), filter 0.45s ease;
 }
 
@@ -1102,7 +1126,7 @@ button:disabled {
 .work-asym-item:hover img,
 .work-asym-item:focus-visible img {
   transform: scale(1.03);
-  filter: saturate(0.94) contrast(1.08) brightness(1.01);
+  filter: saturate(0.96) contrast(1.08) brightness(1.01);
 }
 
 .work-asym-item:hover::after,
@@ -1110,20 +1134,22 @@ button:disabled {
   transform: scaleX(1);
 }
 
-.work-asym-item.asym-1 { grid-column: 1 / span 7; aspect-ratio: 16 / 10; }
-.work-asym-item.asym-2 { grid-column: 8 / span 5; aspect-ratio: 4 / 5; margin-top: clamp(38px, 7.5vw, 120px); }
-.work-asym-item.asym-3 { grid-column: 2 / span 4; aspect-ratio: 4 / 5; margin-top: clamp(14px, 3vw, 44px); }
-.work-asym-item.asym-4 { grid-column: 6 / span 7; aspect-ratio: 16 / 9; }
-.work-asym-item.asym-5 { grid-column: 1 / span 6; aspect-ratio: 5 / 4; margin-top: clamp(22px, 3.8vw, 60px); }
-.work-asym-item.asym-6 { grid-column: 8 / span 5; aspect-ratio: 1 / 1; }
-.work-asym-item.asym-7 { grid-column: 1 / span 5; aspect-ratio: 3 / 4; }
-.work-asym-item.asym-8 { grid-column: 7 / span 6; aspect-ratio: 16 / 10; margin-top: clamp(42px, 7vw, 110px); }
-.work-asym-item.asym-9 { grid-column: 2 / span 6; aspect-ratio: 16 / 10; }
-.work-asym-item.asym-10 { grid-column: 9 / span 4; aspect-ratio: 4 / 5; margin-top: clamp(26px, 4.5vw, 76px); }
-.work-asym-item.asym-11 { grid-column: 1 / span 4; aspect-ratio: 1 / 1; }
-.work-asym-item.asym-12 { grid-column: 5 / span 8; aspect-ratio: 16 / 9; margin-top: clamp(24px, 4vw, 68px); }
-.work-asym-item.asym-13 { grid-column: 1 / span 7; aspect-ratio: 16 / 10; }
-.work-asym-item.asym-14 { grid-column: 9 / span 4; aspect-ratio: 4 / 5; margin-top: clamp(18px, 3vw, 52px); }
+.work-asym-item.bento-1  { grid-column: 1 / span 7;  grid-row: 1 / span 2; }
+.work-asym-item.bento-2  { grid-column: 8 / span 5;  grid-row: 1 / span 1; }
+.work-asym-item.bento-3  { grid-column: 8 / span 5;  grid-row: 2 / span 1; }
+.work-asym-item.bento-4  { grid-column: 1 / span 5;  grid-row: 3 / span 1; }
+.work-asym-item.bento-5  { grid-column: 6 / span 4;  grid-row: 3 / span 1; }
+.work-asym-item.bento-6  { grid-column: 10 / span 3; grid-row: 3 / span 1; }
+.work-asym-item.bento-7  { grid-column: 1 / span 5;  grid-row: 4 / span 2; }
+.work-asym-item.bento-8  { grid-column: 6 / span 7;  grid-row: 4 / span 1; }
+.work-asym-item.bento-9  { grid-column: 6 / span 4;  grid-row: 5 / span 1; }
+.work-asym-item.bento-10 { grid-column: 10 / span 3; grid-row: 5 / span 1; }
+.work-asym-item.bento-11 { grid-column: 1 / span 4;  grid-row: 6 / span 1; }
+.work-asym-item.bento-12 { grid-column: 5 / span 8;  grid-row: 6 / span 1; }
+.work-asym-item.bento-13 { grid-column: 1 / span 4;  grid-row: 7 / span 1; }
+.work-asym-item.bento-14 { grid-column: 1 / span 4;  grid-row: 8 / span 1; }
+.work-asym-item.bento-15 { grid-column: 5 / span 5;  grid-row: 7 / span 2; }
+.work-asym-item.bento-16 { grid-column: 10 / span 3; grid-row: 7 / span 2; }
 
 dialog.work-image-lightbox {
   border: 0;
@@ -1172,11 +1198,11 @@ dialog.work-image-lightbox .lightbox-close {
 
 .spiral-focus-card {
   position: absolute;
-  right: 20px;
+  right: clamp(20px, 4vw, 64px);
   top: 50%;
   transform: translateY(-50%);
-  width: min(410px, calc(100% - 32px));
-  z-index: 5;
+  width: min(390px, calc(100% - 32px));
+  z-index: 6;
   background: rgba(14, 17, 22, 0.96);
   border: 1px solid var(--line-dark);
   border-left: 4px solid var(--accent);
@@ -1201,18 +1227,22 @@ dialog.work-image-lightbox .lightbox-close {
 .spiral-focus-tag {
   color: var(--accent);
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
+.spiral-focus-card h2,
 .spiral-focus-card h4 {
-  margin: 0 0 6px;
-  font-size: 21px;
+  margin: 0 0 8px;
+  font-size: 22px;
+  line-height: 1.15;
   letter-spacing: -0.03em;
+  color: #ffffff;
 }
 
 .spiral-focus-card p {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   font-size: 14px;
+  line-height: 1.5;
   color: var(--ink-on-dark-muted);
 }
 
@@ -2960,24 +2990,41 @@ dialog .close {
     height: calc(100svh - var(--header-h));
     min-height: 460px;
   }
-  .work-asym-grid {
-    column-gap: 10px;
-    row-gap: 16px;
+  .spiral-backdrop-word {
+    font-size: clamp(48px, 16vw, 108px);
   }
-  .work-asym-item.asym-1 { grid-column: 1 / span 7; margin-top: 0; }
-  .work-asym-item.asym-2 { grid-column: 8 / span 5; margin-top: 26px; }
-  .work-asym-item.asym-3 { grid-column: 1 / span 5; margin-top: 18px; }
-  .work-asym-item.asym-4 { grid-column: 6 / span 7; margin-top: 0; }
-  .work-asym-item.asym-5 { grid-column: 1 / span 7; margin-top: 0; }
-  .work-asym-item.asym-6 { grid-column: 8 / span 5; margin-top: 24px; }
-  .work-asym-item.asym-7 { grid-column: 1 / span 5; margin-top: 20px; }
-  .work-asym-item.asym-8 { grid-column: 6 / span 7; margin-top: 0; }
-  .work-asym-item.asym-9 { grid-column: 1 / span 7; margin-top: 0; }
-  .work-asym-item.asym-10 { grid-column: 8 / span 5; margin-top: 22px; }
-  .work-asym-item.asym-11 { grid-column: 1 / span 5; margin-top: 16px; }
-  .work-asym-item.asym-12 { grid-column: 6 / span 7; margin-top: 0; }
-  .work-asym-item.asym-13 { grid-column: 1 / span 7; margin-top: 0; }
-  .work-asym-item.asym-14 { grid-column: 8 / span 5; margin-top: 20px; }
+  .spiral-focus-card {
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: 14px;
+    transform: translateX(-50%);
+    width: calc(100% - 24px);
+    padding: 16px 18px;
+    animation: none;
+  }
+  .work-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 170px;
+    gap: 8px;
+  }
+  .work-asym-item { grid-column: auto; grid-row: auto; }
+  .work-asym-item.bento-1  { grid-column: 1 / span 2; grid-row: 1 / span 2; }
+  .work-asym-item.bento-2  { grid-column: 1 / span 1; grid-row: 3 / span 1; }
+  .work-asym-item.bento-3  { grid-column: 2 / span 1; grid-row: 3 / span 1; }
+  .work-asym-item.bento-4  { grid-column: 1 / span 2; grid-row: 4 / span 1; }
+  .work-asym-item.bento-5  { grid-column: 1 / span 1; grid-row: 5 / span 1; }
+  .work-asym-item.bento-6  { grid-column: 2 / span 1; grid-row: 5 / span 1; }
+  .work-asym-item.bento-7  { grid-column: 1 / span 1; grid-row: 6 / span 2; }
+  .work-asym-item.bento-8  { grid-column: 2 / span 1; grid-row: 6 / span 1; }
+  .work-asym-item.bento-9  { grid-column: 2 / span 1; grid-row: 7 / span 1; }
+  .work-asym-item.bento-10 { grid-column: 1 / span 1; grid-row: 8 / span 1; }
+  .work-asym-item.bento-11 { grid-column: 2 / span 1; grid-row: 8 / span 1; }
+  .work-asym-item.bento-12 { grid-column: 1 / span 2; grid-row: 9 / span 1; }
+  .work-asym-item.bento-13 { grid-column: 1 / span 1; grid-row: 10 / span 1; }
+  .work-asym-item.bento-14 { grid-column: 2 / span 1; grid-row: 10 / span 1; }
+  .work-asym-item.bento-15 { grid-column: 1 / span 1; grid-row: 11 / span 1; }
+  .work-asym-item.bento-16 { grid-column: 2 / span 1; grid-row: 11 / span 1; }
   .contact-particle-stage {
     height: clamp(210px, 34vh, 300px);
   }
@@ -3035,6 +3082,12 @@ dialog .close {
   .spiral-stage .spiral-a11y-rail,
   .spiral-stage .spiral-hud {
     display: none;
+  }
+  .spiral-stage .spiral-backdrop-word {
+    position: static;
+    transform: none;
+    text-align: center;
+    padding: 24px 0 8px;
   }
   .spiral-stage .spiral-reduced-grid {
     display: grid;

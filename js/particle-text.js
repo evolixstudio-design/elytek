@@ -121,15 +121,14 @@ export async function initContactParticleText() {
     geo.setAttribute('aSeed', new THREE.Float32BufferAttribute(sampledSeed, 3));
     geo.setAttribute('aColor', new THREE.Float32BufferAttribute(sampledColor, 3));
 
-    const trailUniformData = Array.from({ length: 14 }, () => new THREE.Vector3(999, 999, 99));
+    const spineUniformData = Array.from({ length: 10 }, () => new THREE.Vector4(999, 999, 0, 0));
 
     const mat = new THREE.ShaderMaterial({
       uniforms: {
         uTime: { value: 0 },
         uAssemble: { value: reduced ? 1 : 0 },
-        uPointer: { value: new THREE.Vector2(999, 999) },
-        uTrail: { value: trailUniformData },
-        uHover: { value: 0 },
+        uSpine: { value: spineUniformData },
+        uWakeEnergy: { value: 0 },
         uReduced: { value: reduced ? 1 : 0 },
         uPixelRatio: { value: dpr },
         uBaseSize: { value: isCompact ? 2.3 : 2.85 },
@@ -143,9 +142,8 @@ export async function initContactParticleText() {
         attribute vec3 aColor;
         uniform float uTime;
         uniform float uAssemble;
-        uniform vec2 uPointer;
-        uniform vec3 uTrail[14];
-        uniform float uHover;
+        uniform vec4 uSpine[10];
+        uniform float uWakeEnergy;
         uniform float uReduced;
         uniform float uPixelRatio;
         uniform float uBaseSize;
@@ -155,87 +153,69 @@ export async function initContactParticleText() {
         void main() {
           float motionOn = 1.0 - uReduced;
 
-          // Unhurried staggered assembly into home letterforms after initial ambient hover
-          float delay = aSeed.x * 0.44;
-          float localT = clamp((uAssemble - delay) / (1.0 - 0.44), 0.0, 1.0);
-          float ease = uReduced > 0.5 ? 1.0 : 1.0 - pow(1.0 - localT, 3.0);
+          // Continuous fluid initial assembly (zero static start freeze)
+          float delay = aSeed.x * 0.34;
+          float localT = clamp((uAssemble - delay) / (1.0 - 0.34), 0.0, 1.0);
+          float ease = uReduced > 0.5 ? 1.0 : 1.0 - pow(1.0 - localT, 3.2);
 
           vec3 p = mix(aStart, position, ease);
 
           // Gentle mid-flight curve settling cleanly to flat z = 0 on completion
-          float flightCurve = sin(localT * 3.14159265) * (1.0 - uReduced);
-          p.x += (aSeed.y - 0.5) * 0.56 * flightCurve;
-          p.y += (aSeed.z - 0.5) * 0.42 * flightCurve;
+          float flightCurve = sin(localT * 3.14159265) * motionOn;
+          p.x += (aSeed.y - 0.5) * 0.42 * flightCurve;
+          p.y += (aSeed.z - 0.5) * 0.32 * flightCurve;
 
-          // Subtle ambient idle micro-drift only once assembled (zero globe spin)
+          // Ambient organic breeze active continuously during flight & rest
           float phase = aSeed.x * 6.2831853;
           float phase2 = aSeed.y * 6.2831853;
-          p.x += cos(uTime * 1.15 + phase) * 0.009 * ease * motionOn;
-          p.y += sin(uTime * 1.02 + phase2) * 0.009 * ease * motionOn;
+          float driftAmp = mix(0.032, 0.009, ease);
+          p.x += cos(uTime * 1.15 + phase) * driftAmp * motionOn;
+          p.y += sin(uTime * 1.02 + phase2) * driftAmp * motionOn;
 
-          // Realistic delayed wake + hover repulsion away from cursor
+          // Continuous C-infinity cursor-carry spine wake + staggered smooth reassembly
           float scatterAmount = 0.0;
-          if (motionOn > 0.5) {
-            vec2 totalPush = vec2(0.0);
-            float rad = 1.05;
-            float holdDelay = 0.25 + aSeed.y * 1.15;
-            float returnDur = 1.45 + aSeed.z * 1.25;
+          if (motionOn > 0.5 && uWakeEnergy > 0.001) {
+            vec2 accumOffset = vec2(0.0);
+            float accumWeight = 0.0;
+            float particleWake = pow(clamp(uWakeEnergy, 0.0, 1.0), 0.62 + aSeed.x * 0.85);
 
-            for (int i = 0; i < 14; i++) {
-              vec3 node = uTrail[i];
-              float nodeAge = node.z;
-              if (nodeAge >= 0.0 && nodeAge < (holdDelay + returnDur)) {
-                vec2 delta = p.xy - node.xy;
-                float dist = length(delta);
-                if (dist < rad) {
-                  float falloff = smoothstep(rad, 0.0, dist);
-                  float retT = clamp((nodeAge - holdDelay) / returnDur, 0.0, 1.0);
-                  float wakeDecay = nodeAge <= holdDelay
-                    ? 1.0
-                    : pow(1.0 - smoothstep(0.0, 1.0, retT), 2.2);
-                  float wakeForce = falloff * falloff * wakeDecay;
-                  vec2 dir = dist > 0.0001
-                    ? delta / dist
-                    : vec2(cos(phase), sin(phase));
-                  vec2 perp = vec2(-dir.y, dir.x);
-                  float swirl = sin(retT * 3.14159265) * (aSeed.x - 0.5) * 0.16;
-                  vec2 candidate = (dir * (wakeForce * (0.78 + aSeed.z * 0.44))) + (perp * swirl * wakeForce);
-                  if (length(candidate) > length(totalPush)) {
-                    totalPush = candidate;
-                  }
-                  scatterAmount = max(scatterAmount, wakeForce);
-                }
+            for (int i = 0; i < 10; i++) {
+              vec4 node = uSpine[i];
+              vec2 nodePos = node.xy;
+              vec2 nodeVel = node.zw;
+              float chainFalloff = exp(-float(i) * 0.22);
+              float rad = 0.96 + float(i) * 0.036;
+
+              vec2 delta = p.xy - nodePos;
+              float dist = length(delta);
+              if (dist < rad) {
+                float infl = pow(smoothstep(rad, 0.0, dist), 1.25);
+
+                vec2 dir = dist > 0.0005 ? delta / dist : vec2(cos(phase), sin(phase));
+                vec2 perp = vec2(-dir.y, dir.x);
+                vec2 carry = nodeVel * (0.36 + aSeed.z * 0.22);
+                vec2 softPush = (dir * (0.24 + aSeed.y * 0.14)) + (perp * (aSeed.y - 0.5) * 0.16);
+
+                float w = infl * chainFalloff * particleWake;
+                accumOffset += (carry + softPush) * w;
+                accumWeight += w;
               }
             }
 
-            // Live cursor pocket when stationary on hover
-            if (uHover > 0.001) {
-              vec2 hDelta = p.xy - uPointer;
-              float hDist = length(hDelta);
-              if (hDist < rad) {
-                float hFalloff = smoothstep(rad, 0.0, hDist);
-                float hForce = hFalloff * hFalloff * uHover;
-                vec2 hDir = hDist > 0.0001
-                  ? hDelta / hDist
-                  : vec2(cos(phase), sin(phase));
-                vec2 hCandidate = hDir * (hForce * (0.78 + aSeed.z * 0.44));
-                if (length(hCandidate) > length(totalPush)) {
-                  totalPush = hCandidate;
-                }
-                scatterAmount = max(scatterAmount, hForce);
-              }
+            if (accumWeight > 0.0001) {
+              vec2 smoothPush = accumOffset / (1.0 + accumWeight * 0.48);
+              p.xy += smoothPush;
+              scatterAmount = clamp(length(smoothPush) * 1.25, 0.0, 1.0);
             }
-
-            p.xy += totalPush;
           }
 
           gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
           gl_PointSize = (uBaseSize + aSeed.z * 0.7) * uPixelRatio;
 
-          // Subtle accent shift on scattered particles while preserving crisp contrast on light ground
+          // Subtle accent shift on moving particles while preserving contrast on light ground
           vec3 accentGold = vec3(0.949, 0.718, 0.02);
-          vColor = mix(aColor, accentGold, clamp(scatterAmount * 0.85, 0.0, 0.78));
-          vAlpha = (0.25 + 0.75 * ease) * (0.86 + aSeed.y * 0.14);
+          vColor = mix(aColor, accentGold, clamp(scatterAmount * 0.88, 0.0, 0.8));
+          vAlpha = (0.3 + 0.7 * ease) * (0.86 + aSeed.y * 0.14);
         }
       `,
       fragmentShader: /* glsl */ `
@@ -258,16 +238,16 @@ export async function initContactParticleText() {
     let targetPtrY = 999;
     let smoothPtrX = 999;
     let smoothPtrY = 999;
-    let lastWakeX = 999;
-    let lastWakeY = 999;
-    let trailWriteIdx = 0;
+    let prevPtrX = 999;
+    let prevPtrY = 999;
+    let smoothVelX = 0;
+    let smoothVelY = 0;
     let targetHover = 0;
-    let smoothHover = 0;
+    let wakeEnergy = 0;
     let visible = false;
     let rafId = 0;
     let assembleStartMs = null;
-    const initialHoverPauseSec = 0.45; // Brief suspension before 4.4s staggered inward migration
-    const assembleDurationMs = 4400;
+    const assembleDurationMs = 2800;
     let prevMs = performance.now();
 
     function updateSize() {
@@ -288,11 +268,16 @@ export async function initContactParticleText() {
     new ResizeObserver(updateSize).observe(canvas);
     updateSize();
 
-    function stampTrail(x, y) {
-      trailUniformData[trailWriteIdx].set(x, y, 0);
-      trailWriteIdx = (trailWriteIdx + 1) % trailUniformData.length;
-      lastWakeX = x;
-      lastWakeY = y;
+    function syncSpineAt(x, y) {
+      smoothPtrX = x;
+      smoothPtrY = y;
+      prevPtrX = x;
+      prevPtrY = y;
+      smoothVelX = 0;
+      smoothVelY = 0;
+      for (let i = 0; i < spineUniformData.length; i++) {
+        spineUniformData[i].set(x, y, 0, 0);
+      }
     }
 
     function updatePointerFromEvent(e) {
@@ -304,28 +289,18 @@ export async function initContactParticleText() {
       const halfW = halfH * camera.aspect;
       const wx = nx * halfW;
       const wy = ny * halfH;
-      if (targetHover < 0.5) {
-        smoothPtrX = wx;
-        smoothPtrY = wy;
-        stampTrail(wx, wy);
-      } else {
-        const dx = wx - lastWakeX;
-        const dy = wy - lastWakeY;
-        if (dx * dx + dy * dy >= 0.0045) {
-          stampTrail(wx, wy);
-        }
+      if (targetHover < 0.5 && wakeEnergy < 0.05) {
+        syncSpineAt(wx, wy);
       }
       targetPtrX = wx;
       targetPtrY = wy;
       targetHover = 1;
+      wakeEnergy = Math.min(1, Math.max(wakeEnergy, 0.72) + 0.16);
     }
 
     stage.addEventListener('pointerenter', updatePointerFromEvent);
     stage.addEventListener('pointermove', updatePointerFromEvent);
     stage.addEventListener('pointerleave', () => {
-      if (targetHover > 0.5 && smoothPtrX < 500) {
-        stampTrail(smoothPtrX, smoothPtrY);
-      }
       targetHover = 0;
     });
 
@@ -353,26 +328,54 @@ export async function initContactParticleText() {
       if (assembleStartMs === null) assembleStartMs = now;
 
       const t = Math.max(0, (now - assembleStartMs) * 0.001);
-      const activeAssembleSec = Math.max(0, t - initialHoverPauseSec);
-      const assembleT = reduced ? 1 : Math.min(1, (activeAssembleSec * 1000) / assembleDurationMs);
+      const assembleT = reduced ? 1 : Math.min(1, (t * 1000) / assembleDurationMs);
 
-      const fastAlpha = 1 - Math.exp(-15 * dt);
-      const hoverAlpha = 1 - Math.exp(-(targetHover > 0.5 ? 12 : 2.2) * dt);
+      const ptrAlpha = 1 - Math.exp(-18 * dt);
+      smoothPtrX += (targetPtrX - smoothPtrX) * ptrAlpha;
+      smoothPtrY += (targetPtrY - smoothPtrY) * ptrAlpha;
 
-      smoothPtrX += (targetPtrX - smoothPtrX) * fastAlpha;
-      smoothPtrY += (targetPtrY - smoothPtrY) * fastAlpha;
-      smoothHover += (targetHover - smoothHover) * hoverAlpha;
+      // Bounded cursor velocity vector so particles follow the sweep cleanly
+      let instVx = (smoothPtrX - prevPtrX) / dt;
+      let instVy = (smoothPtrY - prevPtrY) / dt;
+      prevPtrX = smoothPtrX;
+      prevPtrY = smoothPtrY;
 
-      for (let i = 0; i < trailUniformData.length; i++) {
-        if (trailUniformData[i].z < 12) {
-          trailUniformData[i].z += dt;
-        }
+      const mag = Math.hypot(instVx, instVy);
+      const maxSpeed = 3.4;
+      if (mag > maxSpeed) {
+        const s = maxSpeed / mag;
+        instVx *= s;
+        instVy *= s;
+      }
+
+      const velAlpha = 1 - Math.exp(-(targetHover > 0.5 ? 11 : 4.5) * dt);
+      smoothVelX += ((targetHover > 0.5 ? instVx : 0) - smoothVelX) * velAlpha;
+      smoothVelY += ((targetHover > 0.5 ? instVy : 0) - smoothVelY) * velAlpha;
+
+      spineUniformData[0].set(smoothPtrX, smoothPtrY, smoothVelX, smoothVelY);
+      for (let i = 1; i < spineUniformData.length; i++) {
+        const prevNode = spineUniformData[i - 1];
+        const currNode = spineUniformData[i];
+        const follow = 1 - Math.exp(-(12.5 - i * 0.7) * dt);
+        currNode.x += (prevNode.x - currNode.x) * follow;
+        currNode.y += (prevNode.y - currNode.y) * follow;
+        currNode.z += (prevNode.z - currNode.z) * follow;
+        currNode.w += (prevNode.w - currNode.w) * follow;
+      }
+
+      if (targetHover > 0.5) {
+        const floor = 0.52;
+        const boost = Math.min(0.48, Math.hypot(smoothVelX, smoothVelY) * 0.25);
+        const goal = Math.min(1, floor + boost);
+        wakeEnergy += (goal - wakeEnergy) * (1 - Math.exp(-(goal > wakeEnergy ? 10 : 1.1) * dt));
+      } else {
+        wakeEnergy *= Math.exp(-0.78 * dt);
+        if (wakeEnergy < 0.001) wakeEnergy = 0;
       }
 
       mat.uniforms.uTime.value = reduced ? 0 : t;
       mat.uniforms.uAssemble.value = assembleT;
-      mat.uniforms.uPointer.value.set(smoothPtrX, smoothPtrY);
-      mat.uniforms.uHover.value = reduced ? 0 : smoothHover;
+      mat.uniforms.uWakeEnergy.value = reduced ? 0 : wakeEnergy;
 
       renderer.render(scene, camera);
     }
