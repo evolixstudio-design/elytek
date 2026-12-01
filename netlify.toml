@@ -1,6 +1,6 @@
 [build]
   publish = "."
-  command = ""
+  command = "echo 'Static bundle ready'"
 
 [build.processing]
   skip_processing = false
